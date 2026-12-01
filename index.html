@@ -234,9 +234,7 @@ footer a{color:#eef7ea; text-decoration:none; white-space:nowrap; font-family:'P
     <a onclick="try{sessionStorage.removeItem('herbalPage'); history.replaceState(null,'',location.pathname+location.search)}catch(e){} location.reload()" id="nav-home" class="active"><span class="ni">🏠</span>ہوم — مزاج کی تشخیص</a>
     <a onclick="showPage('nuskhe')" id="nav-nuskhe"><span class="ni">📜</span>نسخہ جات — مزاج وار</a>
     <a onclick="showPage('ghiza')" id="nav-ghiza"><span class="ni">🥗</span>غذائی چارٹ — مزاج وار</a>
-    <a onclick="showPage('kami')" id="nav-kami"><span class="ni">🩺</span>وٹامن و معدنیات کی کمی</a>
-    <a onclick="showPage('wajah')" id="nav-wajah"><span class="ni">💊</span>میڈیکل کے مطابق ادویات</a>
-    <a onclick="showPage('rxswap')" id="nav-rxswap"><span class="ni">🔁</span>انگریزی ادویات کی تبدیلی</a>
+    <a onclick="showPage('wajah')" id="nav-wajah"><span class="ni">💊</span>انگریزی ادویات</a>
   </nav>
 </header>
 
@@ -394,8 +392,30 @@ footer a{color:#eef7ea; text-decoration:none; white-space:nowrap; font-family:'P
 </section>
 
 <!-- ===================== VITAMIN/MINERAL DEFICIENCY CHECKER ===================== -->
-<section class="page-section" id="page-kami">
-  <h2 class="section-title">🩺 علامات سے وٹامنز/معدنیات کی کمی کا اندازہ</h2>
+
+<!-- ===================== DISEASE CAUSE-TYPE FINDER (DOCTOR'S CLASSIFICATION) ===================== -->
+<!-- ===================== ڈاکٹر کا نسخہ/بل: لوکل دوا کی جگہ اچھی کمپنی ===================== -->
+
+<section class="page-section" id="page-wajah">
+  <h2 class="section-title">💊 انگریزی ادویات</h2>
+<div class="result-card" id="rxswapBox">
+  <h3 style="color:var(--gold); text-align:center; margin:0 0 6px;">🔁 انگریزی ادویات کی تبدیلی</h3>
+  <details class="rx-mini"><summary>ℹ️ یہ کیا کرتا ہے؟</summary><div class="note">ڈاکٹر کے نسخے یا میڈیکل اسٹور کے بل کی تصویر بھیجیں۔ ہر دوا پڑھ کر بتایا جائے گا کہ وہ کس کمپنی کی ہے، اور اگر لوکل کمپنی کی ہے تو <b>اچھی کمپنی کی بالکل وہی دوا</b> (وہی اصل نام، وہی طاقت، وہی شکل) بتائی جائے گی۔ صرف کمپنی بدلتی ہے، دوا، خوراک اور مدت وہی رہتی ہے جو ڈاکٹر نے لکھی۔</div></details>
+  <div class="result-card" style="text-align:center;">
+    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <label class="btn" style="cursor:pointer;">📷 تصویر کھینچیں<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="rxPick(this.files); this.value='';"></label>
+      <label class="btn secondary" style="cursor:pointer;">🖼 گیلری سے چنیں<input type="file" accept="image/*" multiple style="display:none;" onchange="rxPick(this.files); this.value='';"></label>
+    </div>
+    <details class="rx-mini"><summary>ℹ️ تصویر کیسے لیں؟</summary><p style="color:var(--muted); font-size:.8rem; margin-top:8px;">نسخے کی جتنی دوائیں ہوں، ہر ایک کی الگ تصویر لیں — ایک ایک کر کے کھینچتے جائیں یا گیلری سے سب ایک ساتھ چنیں (زیادہ سے زیادہ 20)۔ پھر آخر میں ایک ہی بار «دوائیں چیک کریں» دبائیں۔ تصویر روشنی میں ہو اور دوا کا نام اور mg صاف نظر آئے۔</p></details>
+    <p id="rxCount" style="color:var(--gold-soft); font-weight:700; margin-top:6px;"></p>
+    <div id="rxThumbs" style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:10px;"></div>
+    <button class="btn" id="rxGoBtn" onclick="rxAnalyze()" style="display:none; margin-top:12px; border-radius:24px; padding:10px 26px;">🔍 دوائیں چیک کریں</button>
+  </div>
+  <div id="rxResult" style="margin-top:16px;"></div>
+  <details class="rx-mini"><summary>⚠ احتیاط</summary><p style="color:var(--muted); font-size:.78rem; background:rgba(224,82,79,.06); border:1px solid var(--border); border-radius:8px; padding:8px 10px; margin-top:12px;">⚠ تصویر کمپیوٹر (AI) پڑھتا ہے، جو غلطی کر سکتا ہے۔ نئی دوا خریدتے وقت پیکٹ پر <b>اصل دوا (generic) کا نام اور طاقت</b> ڈاکٹر کے لکھے سے ضرور ملائیں، اور فارماسسٹ یا ڈاکٹر سے تصدیق کر لیں۔ خوراک اور مدت خود نہ بدلیں۔</p></details>
+</div>
+<details class="nk-det" id="kamiDetail" style="margin:18px 0 12px; background:var(--card);" ontoggle="if(this.open) herbalKamiOpen()"><summary>🩺 وٹامن و معدنیات کی کمی — علامات سے اندازہ</summary>
+  
   <div class="result-card" id="deficiencyBox">
     <div class="note">نیچے جو علامات آپ کو ہوں وہ منتخب کریں — جتنی زیادہ علامات منتخب ہوں گی اندازہ اتنا ہی بہتر ہوگا۔ <b>یہ صرف ایک امکان بتاتا ہے، پکی تشخیص نہیں</b> — یقینی طور پر جاننے کے لیے بلڈ ٹیسٹ کروائیں۔</div>
     <div class="big-search-wrap"><input class="search big-search" id="kamiListFilter" type="search" placeholder="علامت یا بیماری تلاش کریں..." oninput="kamiFilterList()"><div class="big-search-count" id="kamiListFilterCount"></div></div>
@@ -417,30 +437,9 @@ footer a{color:#eef7ea; text-decoration:none; white-space:nowrap; font-family:'P
     <p style="text-align:center; color:#e0524f; font-size:.85rem; margin-top:10px;">⚠ یہ کوئی ڈاکٹر نہیں — صرف معلومات کے لیے ہے، اصل تشخیص اور علاج کے لیے ڈاکٹر سے رجوع کریں۔</p>
     <div id="kamiSearchResult" style="margin-top:16px;"></div>
   </div>
-</section>
-
-<!-- ===================== DISEASE CAUSE-TYPE FINDER (DOCTOR'S CLASSIFICATION) ===================== -->
-<!-- ===================== ڈاکٹر کا نسخہ/بل: لوکل دوا کی جگہ اچھی کمپنی ===================== -->
-<section class="page-section" id="page-rxswap">
-  <h2 class="section-title">🔁 انگریزی ادویات کی تبدیلی</h2>
-  <div class="note">ڈاکٹر کے نسخے یا میڈیکل اسٹور کے بل کی تصویر بھیجیں۔ ہر دوا پڑھ کر بتایا جائے گا کہ وہ کس کمپنی کی ہے، اور اگر لوکل کمپنی کی ہے تو <b>اچھی کمپنی کی بالکل وہی دوا</b> (وہی اصل نام، وہی طاقت، وہی شکل) بتائی جائے گی۔ صرف کمپنی بدلتی ہے، دوا، خوراک اور مدت وہی رہتی ہے جو ڈاکٹر نے لکھی۔</div>
-  <div class="result-card" style="text-align:center;">
-    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-      <label class="btn" style="cursor:pointer;">📷 تصویر کھینچیں<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="rxPick(this.files); this.value='';"></label>
-      <label class="btn secondary" style="cursor:pointer;">🖼 گیلری سے چنیں<input type="file" accept="image/*" multiple style="display:none;" onchange="rxPick(this.files); this.value='';"></label>
-    </div>
-    <p style="color:var(--muted); font-size:.8rem; margin-top:8px;">نسخے کی جتنی دوائیں ہوں، ہر ایک کی الگ تصویر لیں — ایک ایک کر کے کھینچتے جائیں یا گیلری سے سب ایک ساتھ چنیں (زیادہ سے زیادہ 20)۔ پھر آخر میں ایک ہی بار «دوائیں چیک کریں» دبائیں۔ تصویر روشنی میں ہو اور دوا کا نام اور mg صاف نظر آئے۔</p>
-    <p id="rxCount" style="color:var(--gold-soft); font-weight:700; margin-top:6px;"></p>
-    <div id="rxThumbs" style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:10px;"></div>
-    <button class="btn" id="rxGoBtn" onclick="rxAnalyze()" style="display:none; margin-top:12px; border-radius:24px; padding:10px 26px;">🔍 دوائیں چیک کریں</button>
-  </div>
-  <div id="rxResult" style="margin-top:16px;"></div>
-  <p style="color:var(--muted); font-size:.78rem; background:rgba(224,82,79,.06); border:1px solid var(--border); border-radius:8px; padding:8px 10px; margin-top:12px;">⚠ تصویر کمپیوٹر (AI) پڑھتا ہے، جو غلطی کر سکتا ہے۔ نئی دوا خریدتے وقت پیکٹ پر <b>اصل دوا (generic) کا نام اور طاقت</b> ڈاکٹر کے لکھے سے ضرور ملائیں، اور فارماسسٹ یا ڈاکٹر سے تصدیق کر لیں۔ خوراک اور مدت خود نہ بدلیں۔</p>
-</section>
-
-<section class="page-section" id="page-wajah">
-  <h2 class="section-title">🩺 میڈیکل کے مطابق</h2>
-  <div class="note">ہر بیماری کمی کی وجہ سے نہیں ہوتی۔ ڈاکٹر پہلے بیماری کی اصل وجہ معلوم کرتے ہیں — انفیکشن، سوزش، خود مدافعتی، رکاوٹ، عضو کی خرابی، رسولی، چوٹ، موروثی، طرزِ زندگی، ذہنی یا کمی — کمی ان میں سے صرف ایک قسم ہے، اور اس کا علاج تب ہی کیا جاتا ہے جب ٹیسٹ میں کمی ثابت ہو جائے۔ جدید طب کا اصول ہے: "پہلے وجہ معلوم کرو، پھر علاج کرو"۔ <b>یہ صفحہ صرف معلومات کے لیے ہے، تشخیص یا علاج کا متبادل نہیں — صحیح تشخیص اور دوا کے لیے ہمیشہ ڈاکٹر سے رجوع کریں۔</b></div>
+</details>
+  <h3 style="color:var(--gold); margin-top:20px; text-align:center;">💊 میڈیکل کے مطابق ادویات</h3>
+  <details class="rx-mini"><summary>ℹ️ ضروری بات — پہلے وجہ، پھر علاج</summary><div class="note">ہر بیماری کمی کی وجہ سے نہیں ہوتی۔ ڈاکٹر پہلے بیماری کی اصل وجہ معلوم کرتے ہیں — انفیکشن، سوزش، خود مدافعتی، رکاوٹ، عضو کی خرابی، رسولی، چوٹ، موروثی، طرزِ زندگی، ذہنی یا کمی — کمی ان میں سے صرف ایک قسم ہے، اور اس کا علاج تب ہی کیا جاتا ہے جب ٹیسٹ میں کمی ثابت ہو جائے۔ جدید طب کا اصول ہے: "پہلے وجہ معلوم کرو، پھر علاج کرو"۔ <b>یہ صفحہ صرف معلومات کے لیے ہے، تشخیص یا علاج کا متبادل نہیں — صحیح تشخیص اور دوا کے لیے ہمیشہ ڈاکٹر سے رجوع کریں۔</b></div></details>
 
   <div id="wajahDiseaseChips" style="display:none;"></div>
   <h3 style="color:var(--gold); margin-top:24px; text-align:center;">تمام بیماریاں اور علامات — کسی پر بھی ٹیپ کریں</h3>
@@ -954,8 +953,9 @@ function herbalShare(){
 
 // ---------- PAGE NAVIGATION ----------
 function showPage(id, fromHistory){
+  // پرانے الگ حصے (کمی، تبدیلی) اب «انگریزی ادویات» کے اندر ہیں
+  if(id === 'kami' || id === 'rxswap') id = 'wajah';
   // بھاری فہرستیں صرف اپنا صفحہ کھلنے پر بنائیں
-  if(id === 'kami'){ const el = document.getElementById('deficiencySymptomList'); if(el && el.dataset.pending){ delete el.dataset.pending; herbalBuildKamiCatalog(el); } }
   if(id === 'wajah' && typeof wajahBuildCatalog === 'function') wajahBuildCatalog();
   if(id === 'naskhesaz' && typeof qmBuildCatalog === 'function') qmBuildCatalog();
   if(id === 'pdfmulti'){ const el = document.getElementById('pmMizajOptionsList'); if(el && el.dataset.pending){ delete el.dataset.pending; pmRenderMizajOptionsList(pmMizajOptions); } }
@@ -977,8 +977,12 @@ function showPage(id, fromHistory){
     else history.pushState({ herbalPage: id }, '', location.pathname + location.search);
   }catch(e){}
 }
+function herbalKamiOpen(){
+  const el = document.getElementById('deficiencySymptomList'); if(el && el.dataset.pending){ delete el.dataset.pending; herbalBuildKamiCatalog(el); }
+}
 window.addEventListener('popstate', e=>{
-  const id = (e.state && e.state.herbalPage) || 'home';
+  let id = (e.state && e.state.herbalPage) || 'home';
+  if(id === 'kami' || id === 'rxswap') id = 'wajah';
   if(document.getElementById('page-' + id)) showPage(id, true);
 });
 // Refresh / دوبارہ کھولنے پر وہی صفحہ کھولیں جو پہلے کھلا تھا
@@ -987,8 +991,8 @@ document.addEventListener('DOMContentLoaded', ()=>{
   if(!id){ try{ id = sessionStorage.getItem('herbalPage') || ''; }catch(e){} }
   // دوسرے صفحات کے 🏠 Home لنک (#home) سے آئیں تو ہمیشہ ہوم کی پہلی سکرین
   if(id === 'home'){ try{ sessionStorage.removeItem('herbalPage'); history.replaceState(null, '', location.pathname + location.search); }catch(e){} window.scrollTo(0, 0); }
+  if(id === 'kami' || id === 'rxswap') id = 'wajah';
   if(id && id !== 'home' && id !== 'pdfmulti' && id !== 'naskhesaz' && /^[a-z]+$/.test(id) && document.getElementById('page-' + id)){
-    if(id === 'kami' && typeof qmDeficiencyInit === 'function') qmDeficiencyInit();
     // ریفریش پر وہی حصہ، مگر واپس دبانے پر ہوم آئے
     try{ history.replaceState({ herbalPage: 'home' }, '', location.pathname + location.search); }catch(e){}
     showPage(id);
